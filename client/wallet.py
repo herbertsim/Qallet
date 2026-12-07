@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create a Basalt address and manage its assets."""
+"""Create a Qallet address and manage its assets."""
 
 import argparse
 import hashlib
@@ -11,6 +11,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import Qallet
 
 
 SCHEME = "SLH-DSA-SHA2-128s"
