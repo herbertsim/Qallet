@@ -26,7 +26,7 @@ def wait_for_lean():
         if not announced:
             print('Waiting for active Lean or Lake: ' + ', '.join(busy), flush=True)
             announced = True
-        time.sleep(0.5)
+        time.sleep(1)
 
 
 def run_lean(args, **kwargs):
