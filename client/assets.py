@@ -22,7 +22,7 @@ def associated_address(owner, mint, token_program):
 
 
 def create_ata(sponsor, owner, mint, token_program):
-    return Instruction(ASSOCIATED_TOKEN, b'\x01', [
+    return Instruction(ASSOCIATED_TOKEN, b'\x02', [
         AccountMeta(sponsor, True, True),
         AccountMeta(associated_address(owner, mint, token_program), False, True),
         AccountMeta(owner, False, False), AccountMeta(mint, False, False),
