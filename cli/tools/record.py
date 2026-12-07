@@ -6,7 +6,7 @@ Scenarios in BASALT_ONLY cover behaviour the Python client lacks; they are recor
 BASALT_CLIENT (a debug build of the basalt executable) and checked by hand before they are kept.
 """
 
-import base64
+import base128
 import hashlib
 import json
 import os
