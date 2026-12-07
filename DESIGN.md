@@ -1,6 +1,6 @@
 # Authorization contract
 
-Basalt is one Solana program. It holds the vaults and verifies
+Qallet is one Solana program. It holds the vaults and verifies
 SLH-DSA-SHA2-128s signatures. A 7,856-byte signature crosses in the data of
 three transactions and no account stores it: the program keeps a 93-byte
 receipt of the verification in progress. A vault obeys one key: the 32-byte SLH-DSA public
@@ -23,7 +23,7 @@ cluster gets its own program id and its own domain, and a request is valid
 only under the pair it was signed for. The program accepts any nonzero domain: a
 vault under another domain has another address and obeys the same key.
 
-SOL, tokens and NFTs are received without any Basalt instruction. An ordinary
+SOL, tokens and NFTs are received without any Qallet instruction. An ordinary
 System transfer funds the vault address before or after initialization. Token
 accounts and Metaplex Core assets name the vault address as their owner. The
 runtime refuses a transaction whose final balances leave a newly funded empty
@@ -60,7 +60,7 @@ given; the client derives the address from the key it holds.
 ## Signed messages
 
 Every wallet signature is pure SLH-DSA-SHA2-128s (FIPS 205) over a SHA-256
-digest, under the context string `Basalt/wallet/2`. A signature made under
+digest, under the context string `Qallet/wallet/2`. A signature made under
 another context, including the empty one, is refused by the wallet
 instructions. A tool that holds the key signs under this context only after
 decoding a complete wallet request, and once at key creation over 32 zero
@@ -69,10 +69,10 @@ bytes to test the key. `scope` is domain ∥ program id ∥ vault address ∥ ke
 
 | Action | Digest input |
 | --- | --- |
-| Withdraw | `Basalt/withdraw/3` ∥ scope ∥ sponsor ∥ recipient ∥ amount ∥ nonce ∥ expiry |
-| Plan | `Basalt/plan/3` ∥ scope ∥ sponsor ∥ nonce ∥ expiry ∥ head |
-| Plan link | `Basalt/pay/2` ∥ scope ∥ recipient ∥ amount ∥ nonce ∥ expiry ∥ next |
-| Execute | `Basalt/execute/3` ∥ scope ∥ sponsor ∥ nonce ∥ expiry ∥ target ∥ count ∥ (address ∥ flags) per call entry ∥ call data |
+| Withdraw | `Qallet/withdraw/3` ∥ scope ∥ sponsor ∥ recipient ∥ amount ∥ nonce ∥ expiry |
+| Plan | `Qallet/plan/3` ∥ scope ∥ sponsor ∥ nonce ∥ expiry ∥ head |
+| Plan link | `Qallet/pay/2` ∥ scope ∥ recipient ∥ amount ∥ nonce ∥ expiry ∥ next |
+| Execute | `Qallet/execute/3` ∥ scope ∥ sponsor ∥ nonce ∥ expiry ∥ target ∥ count ∥ (address ∥ flags) per call entry ∥ call data |
 
 The nonce must equal the vault's nonce. The expiry is a slot, nonzero, valid
 through that slot inclusive. A signed success advances the nonce by one in the
@@ -85,7 +85,7 @@ A request signed in the `/2` format matches no wallet digest: its receipt
 verifies, and the acting instruction refuses it with custom error 1. A
 transaction built with the `/2` account lists (no sponsor account) is refused
 before the signature test, with `InvalidArgument` or `MissingRequiredSignature`.
-A plan link keeps the `Basalt/pay/2` format, so an installed plan keeps its
+A plan link keeps the `Qallet/pay/2` format, so an installed plan keeps its
 claims. A deposit left in a receipt by a `/2` send is returned by `close`,
 which the client's `reclaim` sends.
 
@@ -133,7 +133,7 @@ the sponsor, 4 onward the further accounts), the writable flag in bit 6 and the 
 hashed after each address are writable + 2 × signer. Two entries that name the
 same account are identical. A further account that no call entry names is
 not passed to the call; the four fixed accounts keep their roles whether an
-entry names them or not. The target is not Basalt; the runtime refuses a call to an
+entry names them or not. The target is not Qallet; the runtime refuses a call to an
 account that is not a program.
 
 The nonce advances and the plan clears before the call. After it, the vault
@@ -208,11 +208,11 @@ close it, and closing returns all its lamports to that sponsor. An account that
 is not at the derived address is refused with `InvalidSeeds`, before its
 length is looked at; at the derived address, a length other than 93 is
 `InvalidAccountData` for `begin` and `advance`. `close` takes the
-seed the account was created with, 0 to 32 bytes, and any account Basalt owns
+seed the account was created with, 0 to 32 bytes, and any account Qallet owns
 at that address, except one of 81 or 121 bytes that starts with the wallet
 magic.
 
-`withdraw`, `authorize` and `execute` accept a receipt owned by Basalt, at
+`withdraw`, `authorize` and `execute` accept a receipt owned by Qallet, at
 stage 8, for the vault's key, whose binding is that of the current request
 under the wallet context. These three instructions refuse a sponsor account
 that is not a signer of the instruction and compute the message with its
@@ -223,14 +223,14 @@ that is a program-derived address signs through its program, which decides
 when its requests act. For a reachable receipt that accepts a key and binding,
 the successful start and step bytes assemble a signature that verifies under
 that key for a context and message producing the binding. It grants nothing
-else. Under the linked verifier, a Basalt-owned 93-byte account on a reachable
+else. Under the linked verifier, a Qallet-owned 93-byte account on a reachable
 ledger is zero-filled or its bytes come from successful receipt operations. An
 accepting receipt has the latter history.
 
 ## Receipts for other programs
 
 Another program accepts a signature by reading a receipt. It makes no call to
-Basalt. It checks that the account is owned by the Basalt program id, is 93
+Qallet. It checks that the account is owned by the Qallet program id, is 93
 bytes long, is at stage 8, and carries the expected key and the binding of its
 own context and message. The context is its own string, never the wallet
 context. Its message binds its program id, accounts, action, amount, nonce and
@@ -278,7 +278,7 @@ From the loader's input, the program uses the header byte of each account as a
 borrow counter, the header's resize field, 40 of the 10,240 spare bytes after
 a vault's data for its extension from 81 to 121 bytes, and writes the
 length at `close`. The wallet model admits external assignment of zero-filled
-data to Basalt. With the linked receipt layout, a reachable Basalt-owned 93-byte
+data to Qallet. With the linked receipt layout, a reachable Qallet-owned 93-byte
 account is blank or carries bytes produced by successful receipt operations.
 
 ## Verification scope
