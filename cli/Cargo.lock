@@ -3,15 +3,15 @@
 version = 5
 
 [[package]]
-name = "basalt"
+name = "qallet"
 version = "1.0.1"
 dependencies = [
- "basalt-assets",
- "basalt-base",
- "basalt-flow",
- "basalt-keys",
- "basalt-net",
- "basalt-wire",
+ "qallet-assets",
+ "qallet-base",
+ "qallet-flow",
+ "qallet-keys",
+ "qallet-net",
+ "qallet-wire",
  "base64",
  "bs58",
  "ed25519-dalek",
@@ -23,16 +23,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "basalt-assets"
+name = "qallet-assets"
 version = "1.0.1"
 dependencies = [
- "basalt-base",
+ "qallet-base",
  "base64",
  "serde_json",
 ]
 
 [[package]]
-name = "basalt-base"
+name = "qallet-base"
 version = "1.0.1"
 dependencies = [
  "bs58",
@@ -43,14 +43,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "basalt-flow"
+name = "qallet-flow"
 version = "1.0.1"
 dependencies = [
- "basalt-assets",
- "basalt-base",
- "basalt-keys",
- "basalt-net",
- "basalt-wire",
+ "qallet-assets",
+ "qallet-base",
+ "qallet-keys",
+ "qallet-net",
+ "qallet-wire",
  "base64",
  "bs58",
  "ed25519-dalek",
@@ -59,11 +59,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "basalt-keys"
+name = "qallet-keys"
 version = "1.0.1"
 dependencies = [
- "basalt-base",
- "basalt-slh",
+ "qallet-base",
+ "qallet-slh",
  "base64",
  "ed25519-dalek",
  "fips205",
@@ -76,10 +76,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "basalt-net"
+name = "qallet-net"
 version = "1.0.1"
 dependencies = [
- "basalt-base",
+ "qallet-base",
  "base64",
  "rustls",
  "serde_json",
@@ -88,7 +88,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "basalt-slh"
+name = "qallet-slh"
 version = "0.1.0"
 dependencies = [
  "sha2",
@@ -96,10 +96,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "basalt-wire"
+name = "qallet-wire"
 version = "1.0.1"
 dependencies = [
- "basalt-base",
+ "qallet-base",
  "base64",
  "bs58",
  "curve25519-dalek",
