@@ -25,7 +25,7 @@ import urllib.request
 PUBLIC = {"devnet": "https://api.devnet.solana.com", "mainnet": "https://api.mainnet-beta.solana.com"}
 GENESIS = {"devnet": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
            "mainnet": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d"}
-LIMIT_TOTAL, LIMIT_METHOD, WINDOW = 100, 40, 10.0
+LIMIT_TOTAL, LIMIT_METHOD, WINDOW = 100, 40, 16.0
 TLS = ssl.create_default_context(cafile="/etc/ssl/cert.pem" if os.path.exists("/etc/ssl/cert.pem") else None)
 
 
