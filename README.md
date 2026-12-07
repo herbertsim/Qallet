@@ -1,8 +1,8 @@
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/header-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/header-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/header-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/header-light.png">
   <img alt="Qallet — Post-Quantum Solana Wallet" src="docs/header-dark.svg" width="100%">
 </picture>
 
