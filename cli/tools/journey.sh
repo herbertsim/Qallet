@@ -12,7 +12,7 @@ set -euo pipefail
 BASALT=$1
 WORK=$2
 NETWORK=${JOURNEY_NETWORK:-local}
-TOOLS=$(cd "$(dirname "$0")" && pwd)
+TOOLS=$(cd "$(dirname "$1")" && pwd)
 netpy() { python3 -I "$TOOLS/journey_net.py" "$@"; }
 if [ "$NETWORK" != local ]; then
   : "${JOURNEY_FUNDER:?}" "${JOURNEY_CHECK_RPC_FILE:?}"
