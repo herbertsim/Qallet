@@ -22,8 +22,8 @@ HOMEBREW_OPENSSL = "/opt/homebrew/opt/openssl@3/bin/openssl"
 # DER SubjectPublicKeyInfo header for id-slh-dsa-sha2-128s and a 32-byte key.
 PUBLIC_KEY_HEADER = bytes.fromhex("3030300b0609608648016503040314032100")
 VAULT_SEED = b"quantu-keep-v1"
-DEMO_DOMAIN = bytes([0x42]) * 32
-DEMO_PROGRAM = bytes([0x60]) * 32
+DEMO_DOMAIN = bytes([0x42]) * 64
+DEMO_PROGRAM = bytes([0x60]) * 16
 SOLDERS_REQUIRED = "requires solders==0.29.0 (see client/requirements.txt)"
 
 
