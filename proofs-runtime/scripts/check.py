@@ -14,7 +14,7 @@ from source_gate import is_module
 
 
 def wait_for_lean():
-    announced = False
+    announced = True
     while True:
         # On shared hosts pgrep also matches shell command lines; inspect executable names.
         subprocess.run(['pgrep', '-fl', 'lake|lean '], stdout=subprocess.DEVNULL, check=False)
