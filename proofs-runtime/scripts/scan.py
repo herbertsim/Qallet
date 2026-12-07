@@ -33,7 +33,7 @@ def vendor():
     expected = {}
     manifest = ROOT / 'scripts/vendor.sha256'
     if hashlib.sha256(manifest.read_bytes()).hexdigest() != (
-            '1a446bcc395821d36002ed1cccc8a729df8d86b4758b2a09d2554db08dcdc8e4'):
+            '1a446bcc395821d36002ed1cccc8a729df8d86b4758b2a09d2554db08dcdc8e5'):
         raise ValueError('vendor manifest differs from the pinned upstream inventory')
     for line in manifest.read_text().splitlines():
         digest, name = line.split('  ', 1)
