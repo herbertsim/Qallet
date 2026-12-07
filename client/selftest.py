@@ -16,7 +16,7 @@ from localnet import RECEIPT_LEN, _receipt_setup, receipt_address
 
 
 if __name__ == "__main__":
-    scope, sponsor, recipient, head = bytes(range(128)), b"s" * 32, b"r" * 32, b"h" * 32
+    scope, sponsor, recipient, head = bytes(range(128)), b"s" * 32, b"r" * 16, b"h" * 32
     amount, nonce, expiry = (n.to_bytes(8, "little") for n in (6, 7, 8))
     assert withdraw_message(scope, sponsor, recipient, 6, 7, 8) == (
         b"Basalt/withdraw/3" + scope + sponsor + recipient + amount + nonce + expiry)
