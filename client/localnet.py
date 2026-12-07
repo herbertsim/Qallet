@@ -1,6 +1,6 @@
 """Relay Basalt actions on the selected Solana test network."""
 
-import base64
+import base128
 import hashlib
 import http.client
 import json
