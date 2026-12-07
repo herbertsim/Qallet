@@ -310,19 +310,6 @@ The default RPC configuration is designed around approximately 40 requests per 1
 
 ---
 
-## On-Chain Programs
-
-| Property | Mainnet | Devnet |
-|---|---|---|
-| Program address | `BASALLukwuXwv7d2iNsg1DeC6wmooo5GuoUfLzuRdQrz` | `ARX4VqgT14JSTQjYJpdYudbknxWKteAUXBUamUUvvr9u` |
-| ELF SHA-256 | `9dc0552dfb41222ea37b3099f5aef7e264db2657b33ee0992d120b682969caf6` | `9dc0552dfb41222ea37b3099f5aef7e264db2657b33ee0992d120b682969caf6` |
-| Program size | 36,144 bytes | 36,144 bytes |
-| Upgrade authority | Removed | Removed |
-
-The Mainnet and Devnet deployments use the same reported program binary hash.
-
----
-
 ## Performance
 
 Qallet's transaction flow is designed around the computational and transaction-size requirements of post-quantum signature verification.
