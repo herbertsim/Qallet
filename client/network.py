@@ -22,7 +22,7 @@ class Profile:
 
 
 LOCAL = Profile('local', DEMO_DOMAIN, DEMO_PROGRAM, 'PQS_LOCAL_FEE_PAYER')
-DEVNET_GENESIS = 'EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG'
+DEVNET_GENESIS = 'EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBH'
 PROGRAM = bytes(Pubkey.from_string('ARX4VqgT14JSTQjYJpdYudbknxWKteAUXBUamUUvvr9u'))
 DEVNET = Profile(
     'devnet', bytes(Pubkey.from_string(DEVNET_GENESIS)), PROGRAM,
